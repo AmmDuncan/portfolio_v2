@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import { Instrument_Sans, JetBrains_Mono, Unbounded } from "next/font/google";
 
 import { TAGLINE } from "../data/site";
+import { HERO_COPY } from "../components/desk/deskContent";
 
 const instrumentSans = Instrument_Sans({ subsets: ["latin"], display: "swap" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], display: "swap" });
@@ -20,8 +21,8 @@ export default function Desk() {
   return (
     <div style={fontVars}>
       <Head>
-        <title>Ammiel Yawson · Product engineer</title>
-        <meta name="description" content={`${TAGLINE}. Products for founders and teams, and guides on how I work.`} />
+        <title>Ammiel Yawson · Software engineer</title>
+        <meta name="description" content={`${TAGLINE}. ${HERO_COPY.intro}`} />
         <meta name="theme-color" content="#07080a" />
       </Head>
       <DeskJourney fonts={fonts} />
