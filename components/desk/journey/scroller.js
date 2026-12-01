@@ -1,8 +1,11 @@
 import Lenis from "lenis";
 
-/** Page scrolling: smooth (Lenis) normally, the browser's own under reduced motion. */
+/**
+ * Page scrolling: smooth (Lenis) normally, the browser's own under reduced motion. Touch scrolling is synced too
+ * (syncTouch), so on phones the page and the 3D camera move in the same frame instead of drifting apart.
+ */
 export function createScroller({ reduceMotion }) {
-  const lenis = reduceMotion ? null : new Lenis({ lerp: 0.09 });
+  const lenis = reduceMotion ? null : new Lenis({ lerp: 0.09, syncTouch: true });
 
   function jump(y) {
     if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
