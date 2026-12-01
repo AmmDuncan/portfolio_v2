@@ -21,6 +21,11 @@ export const DeskPageBackground = createGlobalStyle`
   html body {
     background: ${BG};
   }
+
+  /* Section headings take focus after a jump so screen readers land there; they are not controls, so no ring. */
+  h2[tabindex="-1"]:focus {
+    outline: none;
+  }
 `;
 
 export const Root = styled.div`
