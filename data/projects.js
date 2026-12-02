@@ -9,7 +9,7 @@ export const projects = [
       "React",
       "Next.js",
       "Chakra UI",
-      "Tanstack Query",
+      "TanStack Query",
       "Playwright",
       "Storybook",
       "Recharts",

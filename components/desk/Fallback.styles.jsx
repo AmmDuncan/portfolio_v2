@@ -94,6 +94,28 @@ export const ProjectList = styled.ol`
     margin: 0;
   }
 
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tools li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .tools svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    flex: none;
+    fill: currentColor;
+  }
+
   .open {
     justify-self: start;
     font-size: 1.6rem;
