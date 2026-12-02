@@ -62,7 +62,26 @@ export const ProjectList = styled.ol`
 
   .meta {
     display: grid;
-    gap: 1.2rem;
+  }
+
+  .meta > .year + h3 {
+    margin-top: 0.6rem;
+  }
+
+  .meta > .note {
+    margin-top: 1.4rem;
+  }
+
+  .meta > p {
+    margin-top: 1.6rem;
+  }
+
+  .meta > .tools {
+    margin-top: 1.6rem;
+  }
+
+  .meta > .open {
+    margin-top: 2.8rem;
   }
 
   h3 {
@@ -88,10 +107,6 @@ export const ProjectList = styled.ol`
     font-size: 1.2rem;
     letter-spacing: 0.06em;
     color: var(--muted);
-  }
-
-  .meta .note {
-    margin: 0;
   }
 
   .tools {

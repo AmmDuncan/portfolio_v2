@@ -114,8 +114,27 @@ export const Ui = styled.div`
 
   .meta {
     display: grid;
-    gap: 10px;
     justify-items: start;
+  }
+
+  .meta > .year + h3 {
+    margin-top: 6px;
+  }
+
+  .meta > .note {
+    margin-top: 14px;
+  }
+
+  .meta > p {
+    margin-top: 16px;
+  }
+
+  .meta > .tools {
+    margin-top: 16px;
+  }
+
+  .meta > .open {
+    margin-top: 28px;
   }
 
   h3 {
