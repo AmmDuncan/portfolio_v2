@@ -1,5 +1,6 @@
 import { deskShotSrc } from "../../data/projects";
 import { linkProps } from "./linkProps";
+import { StackList } from "./StackList";
 
 /** One project: details on the left, screenshot on the right. The parent list owns the li and its styling. */
 export function ProjectRow({ item, lazyImage = false }) {
@@ -12,7 +13,7 @@ export function ProjectRow({ item, lazyImage = false }) {
         </h3>
         {item.note && <span className="note">{item.note}</span>}
         <p>{item.description}</p>
-        <span className="tools">{item.tools.join(" · ")}</span>
+        <StackList tools={item.tools} />
         {item.link && (
           <a className="open" href={item.link} {...linkProps(item.link)}>
             {item.linkLabel ?? `Open ${item.name}`}

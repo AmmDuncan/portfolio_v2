@@ -141,9 +141,28 @@ export const Ui = styled.div`
   }
 
   .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
     font-family: var(--font-mono), monospace;
     font-size: 12px;
     color: var(--muted);
+  }
+
+  .tools li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tools svg {
+    width: 13px;
+    height: 13px;
+    flex: none;
+    fill: currentColor;
   }
 
   .year {
