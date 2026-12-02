@@ -112,7 +112,7 @@ export const ProjectList = styled.ol`
   .tools {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem 1.6rem;
+    gap: 0.6rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -122,6 +122,10 @@ export const ProjectList = styled.ol`
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.035);
   }
 
   .tools svg {

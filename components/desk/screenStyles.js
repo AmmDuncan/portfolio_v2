@@ -162,7 +162,7 @@ export const Ui = styled.div`
   .tools {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 16px;
+    gap: 6px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -175,6 +175,10 @@ export const Ui = styled.div`
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    padding: 3px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.035);
   }
 
   .tools svg {
