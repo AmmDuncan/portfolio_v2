@@ -62,7 +62,26 @@ export const ProjectList = styled.ol`
 
   .meta {
     display: grid;
-    gap: 1.2rem;
+  }
+
+  .meta > .year + h3 {
+    margin-top: 0.6rem;
+  }
+
+  .meta > .note {
+    margin-top: 1.4rem;
+  }
+
+  .meta > p {
+    margin-top: 1.6rem;
+  }
+
+  .meta > .tools {
+    margin-top: 1.6rem;
+  }
+
+  .meta > .open {
+    margin-top: 2.8rem;
   }
 
   h3 {
@@ -90,14 +109,10 @@ export const ProjectList = styled.ol`
     color: var(--muted);
   }
 
-  .meta .note {
-    margin: 0;
-  }
-
   .tools {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem 1.6rem;
+    gap: 0.6rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -107,6 +122,10 @@ export const ProjectList = styled.ol`
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.035);
   }
 
   .tools svg {
