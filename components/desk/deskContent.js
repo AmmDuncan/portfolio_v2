@@ -19,7 +19,7 @@ export const HOVER_LABEL = {
 };
 
 export const HERO_COPY = {
-  title: "Hi, I'm\nAmmiel.",
+  title: "Welcome to\nmy desk.",
   intro: "Building web products since 2018, mostly in Vue, React and TypeScript.",
   loading: "Setting up the desk",
   ready: "Scroll, or click an object on the desk",
