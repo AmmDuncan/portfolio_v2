@@ -1,4 +1,4 @@
-import Head from "next/head";
+import { Seo } from "../components/Seo";
 import { motion } from "framer-motion";
 import {
   FiDownload,
@@ -122,24 +122,24 @@ const steps = [
   },
 ];
 
+const SHARE_IMAGE = {
+  src: "/og/local-dictation.jpg",
+  width: 1200,
+  height: 750,
+  alt: "Local Dictation on macOS",
+};
+
 export default function LocalDictation() {
   return (
     <Page>
-      <Head>
-        <title>Local Dictation — private, on-device dictation for macOS</title>
-        <meta
-          name="description"
-          content="A private, on-device dictation app for macOS. Hold ⌃Space, speak, release — your words appear at the cursor. Whisper transcribes and a local model cleans up, 100% offline. Nothing leaves your Mac."
-        />
-        <meta
-          property="og:title"
-          content="Local Dictation — dictation that never leaves your Mac"
-        />
-        <meta
-          property="og:description"
-          content="Private, on-device dictation for macOS. Whisper + a local model, fully offline. Nothing leaves your Mac."
-        />
-      </Head>
+      <Seo
+        title="Local Dictation — private, on-device dictation for macOS"
+        description="A private, on-device dictation app for macOS. Hold ⌃Space, speak, release — your words appear at the cursor. Whisper transcribes and a local model cleans up, 100% offline. Nothing leaves your Mac."
+        shareTitle="Local Dictation — dictation that never leaves your Mac"
+        shareDescription="Private, on-device dictation for macOS. Whisper + a local model, fully offline. Nothing leaves your Mac."
+        path="/local-dictation"
+        image={SHARE_IMAGE}
+      />
 
       <Wrap>
         {/* ---------- Hero ---------- */}
