@@ -292,6 +292,7 @@ export const Hero = styled.div`
     line-height: 0.98;
     letter-spacing: -0.035em;
     text-wrap: balance;
+    white-space: pre-line;
   }
 
   p {
