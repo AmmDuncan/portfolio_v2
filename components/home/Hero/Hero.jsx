@@ -49,7 +49,7 @@ function Hero() {
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 1, type: "spring", delay: 0.3, mass: 1.5 }}
           >
-            <Link className="desk-link" href="/desk">
+            <Link className="desk-link" href="/">
               Step into my desk →
             </Link>
           </motion.div>

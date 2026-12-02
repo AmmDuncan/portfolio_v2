@@ -1,46 +1,33 @@
 import Head from "next/head";
-import Image from "next/image";
-import Hero from "../components/home/Hero";
-import Projects from "../components/home/Projects/Projects";
-import Books from "../components/home/Books";
-import ToolsUsed from "../components/home/ToolsUsed/ToolsUsed";
+import dynamic from "next/dynamic";
+import { Instrument_Sans, JetBrains_Mono, Unbounded } from "next/font/google";
 
-export default function Home() {
+import { TAGLINE } from "../data/site";
+import { HERO_COPY } from "../components/desk/deskContent";
+
+const instrumentSans = Instrument_Sans({ subsets: ["latin"], display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], display: "swap" });
+const unbounded = Unbounded({ subsets: ["latin"], display: "swap" });
+
+const DeskJourney = dynamic(() => import("../components/desk/DeskJourney"), { ssr: false });
+
+export default function Desk() {
+  const fonts = {
+    sans: instrumentSans.style.fontFamily,
+    mono: jetbrains.style.fontFamily,
+    display: unbounded.style.fontFamily,
+  };
+  const fontVars = { "--font-display": fonts.display, "--font-sans": fonts.sans, "--font-mono": fonts.mono };
   return (
-    <div>
+    <div style={fontVars}>
       <Head>
-        <title>Portfolio | Ammiel Yawson</title>
-        <meta
-          name="description"
-          content="Hi my name is Ammiel, I'm a Frontend Web Developer with some practical knowledge in Backend Development."
-        />
-
-        <meta property="og:url" content="https://www.ammielyawson.com/" />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content="Portfolio | Ammiel Yawson" />
-        <meta
-          property="og:description"
-          content="Hi my name is Ammiel, I'm a Frontend Web Developer with some practical knowledge in Backend Development."
-        />
-        <meta property="og:image" content="https://ammielyawson.com/assets/images/SEO-Image.png" />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta property="twitter:domain" content="ammielyawson.com" />
-        <meta property="twitter:url" content="https://www.ammielyawson.com/" />
-        <meta name="twitter:title" content="Portfolio | Ammiel Yawson" />
-        <meta
-          name="twitter:description"
-          content="Hi my name is Ammiel, I'm a Frontend Web Developer with some practical knowledge in Backend Development."
-        />
-        <meta name="twitter:image" content="https://ammielyawson.com/assets/images/SEO-Image.png" />
-
-        <link rel="icon" href="/favicon.ico" />
+        <title>Ammiel Yawson · Software engineer</title>
+        <meta name="description" content={`${TAGLINE}. ${HERO_COPY.intro}`} />
+        <meta name="theme-color" content="#07080a" />
       </Head>
-
-      <Hero />
-      <ToolsUsed />
-      <Projects />
-      <Books />
+      <DeskJourney fonts={fonts} />
     </div>
   );
 }
+
+Desk.bareLayout = true;
