@@ -15,7 +15,7 @@ const fade = keyframes`
   }
 `;
 
-/** Dark page background on /desk only, so iOS rubber-band overscroll never shows the site's light body colour. */
+/** Dark page background on the desk page only, so iOS rubber-band overscroll never shows the site's light body colour. */
 export const DeskPageBackground = createGlobalStyle`
   html,
   html body {
