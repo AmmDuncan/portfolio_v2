@@ -14,7 +14,7 @@ export const projects = [
       "Storybook",
       "Recharts",
     ],
-    note: "Acquired by Check Point, 2026",
+    note: "Joined Check Point, 2026",
   },
   {
     name: "StoreLink",
