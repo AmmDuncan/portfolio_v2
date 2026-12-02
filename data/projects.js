@@ -84,7 +84,8 @@ export const projects = [
     description:
       "Public data bank that uses various visualization methods to simplify data for easy digestion by users.",
     tools: ["Vue", "Vuex", "Chart.js", "Storyblok", "Sass"],
-    link: "https://kwerty.io",
+    link: "https://web.archive.org/web/20250523051145/https://www.kwerty.io/",
+    linkLabel: "Open Kwerty.io (archived)",
   },
   {
     name: "HRMs by Enyata",

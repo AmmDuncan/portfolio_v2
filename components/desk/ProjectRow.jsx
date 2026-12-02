@@ -15,7 +15,7 @@ export function ProjectRow({ item, lazyImage = false }) {
         <span className="tools">{item.tools.join(" · ")}</span>
         {item.link && (
           <a className="open" href={item.link} {...linkProps(item.link)}>
-            Open {item.name}
+            {item.linkLabel ?? `Open ${item.name}`}
           </a>
         )}
       </div>
