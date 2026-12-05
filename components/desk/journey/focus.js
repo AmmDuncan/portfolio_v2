@@ -13,6 +13,8 @@ export function createFocus({ screenEls, cardEls, getTimeline, scroller, onScrol
 
   /** Scrolls the page until the focused row sits mid-screen, where it is revealed. */
   function onScreenFocus(event) {
+    // Mouse focus must not move the page mid-click, or the link slides away before mouseup.
+    if (!event.target.matches(":focus-visible")) return;
     const key = event.currentTarget === screenEls.work ? "work" : "nda";
     const viewport = event.target.closest(".viewport");
     if (viewport) requestAnimationFrame(() => (viewport.scrollTop = 0));
