@@ -46,8 +46,8 @@ export const CARD_COPY = {
   side: { label: "04 · Side projects", title: "Side projects", intro: "Smaller things I built to learn, or for fun." },
   contact: {
     label: "05 · Contact",
-    title: "Have a product to build?",
-    intro: "Tell me what you're working on.",
+    title: "Have something to build?",
+    intro: "A product, a one-off web experience, or a role on your team. Tell me about it.",
     email: "Email me",
     github: "GitHub",
     blog: "Blog",

@@ -215,3 +215,25 @@ describe("nextPixelRatio", () => {
     expect(DeskJourney.nextPixelRatio(1, 40)).toBe(1);
   });
 });
+
+describe("sectionFromLink", () => {
+  const keys = ["work", "nda", "guides", "side", "contact"];
+
+  it("reads a bare ?contact flag", () => {
+    expect(DeskJourney.sectionFromLink("?contact", "", keys)).toBe("contact");
+  });
+
+  it("reads ?section=contact and #contact", () => {
+    expect(DeskJourney.sectionFromLink("?section=contact", "", keys)).toBe("contact");
+    expect(DeskJourney.sectionFromLink("", "#contact", keys)).toBe("contact");
+  });
+
+  it("prefers ?section over the anchor and other flags", () => {
+    expect(DeskJourney.sectionFromLink("?work&section=side", "#guides", keys)).toBe("side");
+  });
+
+  it("ignores unknown sections and tracking params", () => {
+    expect(DeskJourney.sectionFromLink("?utm_source=wedding&section=prices", "#top", keys)).toBeNull();
+    expect(DeskJourney.sectionFromLink("", "", keys)).toBeNull();
+  });
+});
