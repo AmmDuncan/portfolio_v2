@@ -2,7 +2,8 @@ import React from "react";
 import { createPortal } from "react-dom";
 
 import { TAGLINE } from "../../data/site";
-import { HERO_COPY, NDA_COPY, WORK_COPY } from "./deskContent";
+import { DeskJourney as DeskMath } from "../../domains/DeskJourney";
+import { HERO_COPY, NDA_COPY, SECTIONS, WORK_COPY } from "./deskContent";
 import { FallbackRows } from "./FallbackRows";
 import { LockScreen } from "./LockScreen";
 import { ScreenUI } from "./ScreenUI";
@@ -24,6 +25,7 @@ export default function DeskJourney({ fonts }) {
   const { status, loadProgress, flyTo } = useDeskJourney({ fonts, refs, screenEls });
   const { sections: sectionRefs, cards: cardRefs, scrollers: scrollerRefs } = refs;
   const unavailable = status === "unavailable";
+  useLinkedSection(status, flyTo, sectionRefs);
 
   return (
     <Root ref={refs.root} data-no-webgl={unavailable || undefined}>
@@ -77,4 +79,32 @@ export default function DeskJourney({ fonts }) {
       </main>
     </Root>
   );
+}
+
+const SECTION_KEYS = SECTIONS.map(({ key }) => key);
+// The desk can still be measuring when it first reports ready, so the first jump may land short: re-check and retry.
+const RECHECK_MS = [900, 2200, 4000];
+const USER_INPUT = ["wheel", "touchstart", "keydown", "pointerdown"];
+
+/** Once the desk is ready (or has fallen back to the list), flies to a section a shared link asks for, e.g. ?contact. */
+function useLinkedSection(status, flyTo, sectionRefs) {
+  const hasJumped = React.useRef(false);
+  React.useEffect(() => {
+    if (status === "loading" || hasJumped.current) return undefined;
+    hasJumped.current = true;
+    const key = DeskMath.sectionFromLink(window.location.search, window.location.hash, SECTION_KEYS);
+    if (!key) return undefined;
+    flyTo(key);
+    const isInView = () => {
+      const box = sectionRefs[key]?.current?.getBoundingClientRect();
+      return Boolean(box) && box.top < window.innerHeight * 0.5 && box.bottom > 0;
+    };
+    const timers = RECHECK_MS.map((ms) => setTimeout(() => !isInView() && flyTo(key), ms));
+    const stop = () => {
+      timers.forEach(clearTimeout);
+      USER_INPUT.forEach((type) => window.removeEventListener(type, stop));
+    };
+    USER_INPUT.forEach((type) => window.addEventListener(type, stop, { passive: true }));
+    return stop;
+  }, [status, flyTo, sectionRefs]);
 }

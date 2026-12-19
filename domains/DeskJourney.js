@@ -137,6 +137,16 @@ function nextPixelRatio(current, averageFrameMs, { floor = 1, step = 0.25, slowM
   return Math.max(floor, current - step);
 }
 
+/**
+ * The section a shared link asks for: `?contact`, `?section=contact` or `#contact`. Only known section keys count,
+ * so a stray query or anchor never moves the page.
+ */
+function sectionFromLink(search, hash, keys) {
+  const params = new URLSearchParams(search);
+  const asked = [params.get("section"), hash.replace(/^#/, ""), ...params.keys()];
+  return asked.find((key) => key && keys.includes(key)) ?? null;
+}
+
 export const DeskJourney = {
   nextPixelRatio,
   frameAt,
@@ -154,4 +164,5 @@ export const DeskJourney = {
   flightDuration,
   stagger,
   lerp,
+  sectionFromLink,
 };
